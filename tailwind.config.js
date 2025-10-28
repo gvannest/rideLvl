@@ -6,6 +6,24 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Dark mode colors
+        dark: {
+          bg: '#0A0A0B',
+          card: '#1A1B1E',
+          border: '#2A2B2E',
+          text: {
+            primary: '#FFFFFF',
+            secondary: '#A1A1AA',
+            muted: '#71717A',
+          },
+        },
+        // Accent colors for dark mode
+        accent: {
+          blue: '#3B82F6',
+          green: '#10B981',
+          orange: '#F97316',
+          purple: '#A855F7',
+        },
         // RideLvl brand colors
         'bright-orange': '#FF7A06',
         'bright-blue': '#0089D8',

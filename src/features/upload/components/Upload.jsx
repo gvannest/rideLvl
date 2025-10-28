@@ -54,10 +54,10 @@ const Upload = ({ onVideoAdded }) => {
   return (
     <div className="max-w-3xl mx-auto mt-8">
       <div className="text-center">
-        <h1 className="text-3xl font-bold text-night-blue mb-2">
+        <h1 className="text-3xl font-bold text-dark-text-primary mb-2">
           Upload Your Skiing Video
         </h1>
-        <p className="text-gray-600 mb-8">
+        <p className="text-dark-text-secondary mb-8">
           Upload a video to analyze your skiing technique with AI-powered pose estimation
         </p>
 
@@ -66,8 +66,8 @@ const Upload = ({ onVideoAdded }) => {
           className={`
             relative border-2 border-dashed rounded-lg p-8 transition-colors
             ${dragActive
-              ? 'border-bright-blue bg-sky-blue'
-              : 'border-night-blue'
+              ? 'border-accent-blue bg-accent-blue/10'
+              : 'border-dark-border hover:border-dark-text-muted'
             }
             ${isUploading ? 'opacity-50 pointer-events-none' : ''}
           `}
@@ -95,10 +95,10 @@ const Upload = ({ onVideoAdded }) => {
             >
               Select Video File
             </Button>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-dark-text-secondary">
               or drag and drop a video file here
             </p>
-            <p className="text-xs text-gray-400 mt-2">
+            <p className="text-xs text-dark-text-muted mt-2">
               Supports MP4, WebM, MOV • Max file size: 100MB
             </p>
           </div>
@@ -106,12 +106,12 @@ const Upload = ({ onVideoAdded }) => {
 
         {/* Error Display */}
         {error && (
-          <div className="mt-4 p-4 bg-red-50 border border-red-200 rounded-lg">
+          <div className="mt-4 p-4 bg-red-900/20 border border-red-500/50 rounded-lg">
             <div className="flex items-center justify-between">
-              <p className="text-red-700 text-sm">{error}</p>
+              <p className="text-red-400 text-sm">{error}</p>
               <button
                 onClick={clearError}
-                className="text-red-500 hover:text-red-700 ml-4"
+                className="text-red-400 hover:text-red-300 ml-4"
               >
                 ✕
               </button>

@@ -45,7 +45,7 @@ const VideoCard = ({ video, isExpanded, onToggle, onDelete }) => {
     return (
       <div
         onClick={onToggle}
-        className="bg-white rounded-lg shadow-md overflow-hidden cursor-pointer hover:shadow-lg transition-shadow flex items-center p-4 gap-4"
+        className="bg-dark-card rounded-lg shadow-md overflow-hidden cursor-pointer hover:shadow-lg transition-shadow flex items-center p-4 gap-4 border border-dark-border"
       >
         {/* Thumbnail */}
         <img
@@ -56,8 +56,8 @@ const VideoCard = ({ video, isExpanded, onToggle, onDelete }) => {
 
         {/* Video Info */}
         <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-gray-900 truncate">{video.name}</h3>
-          <div className="flex items-center gap-4 mt-1 text-sm text-gray-600">
+          <h3 className="font-semibold text-dark-text-primary truncate">{video.name}</h3>
+          <div className="flex items-center gap-4 mt-1 text-sm text-dark-text-secondary">
             <span>{formatDate(video.uploadedAt)}</span>
             <span>•</span>
             <span>{formatDuration(video.duration)}</span>
@@ -66,7 +66,7 @@ const VideoCard = ({ video, isExpanded, onToggle, onDelete }) => {
 
         {/* Expand Icon */}
         <svg
-          className="w-6 h-6 text-gray-400 flex-shrink-0"
+          className="w-6 h-6 text-dark-text-muted flex-shrink-0"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -79,7 +79,7 @@ const VideoCard = ({ video, isExpanded, onToggle, onDelete }) => {
 
   // Expanded full view
   return (
-    <div className="bg-white rounded-lg shadow-md overflow-hidden">
+    <div className="bg-dark-card rounded-lg shadow-md overflow-hidden border border-dark-border">
       {/* Video Player */}
       <PosePlayer url={video.url} name={video.name} />
 
@@ -88,19 +88,19 @@ const VideoCard = ({ video, isExpanded, onToggle, onDelete }) => {
         {/* Performance Metrics */}
         <div className="grid grid-cols-3 gap-4 mb-4">
           <div className="text-center">
-            <div className="text-2xl font-bold text-blue-600">{metrics.speedKmh}</div>
-            <div className="text-sm text-gray-600">km/h</div>
-            <div className="text-xs text-gray-500">Speed</div>
+            <div className="text-2xl font-bold text-accent-blue">{metrics.speedKmh}</div>
+            <div className="text-sm text-dark-text-secondary">km/h</div>
+            <div className="text-xs text-dark-text-muted">Speed</div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-bold text-green-600">{metrics.overall}</div>
-            <div className="text-sm text-gray-600">/100</div>
-            <div className="text-xs text-gray-500">Overall Score</div>
+            <div className="text-2xl font-bold text-accent-green">{metrics.overall}</div>
+            <div className="text-sm text-dark-text-secondary">/100</div>
+            <div className="text-xs text-dark-text-muted">Overall Score</div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-bold text-purple-600">{metrics.technical}</div>
-            <div className="text-sm text-gray-600">/100</div>
-            <div className="text-xs text-gray-500">Technical Score</div>
+            <div className="text-2xl font-bold text-accent-purple">{metrics.technical}</div>
+            <div className="text-sm text-dark-text-secondary">/100</div>
+            <div className="text-xs text-dark-text-muted">Technical Score</div>
           </div>
         </div>
 
@@ -109,7 +109,7 @@ const VideoCard = ({ video, isExpanded, onToggle, onDelete }) => {
           {/* Expand/Collapse Button */}
           <button
             onClick={() => setIsDetailsExpanded(!isDetailsExpanded)}
-            className="flex-1 flex items-center justify-center py-2 text-sm text-gray-600 hover:text-gray-800 transition-colors"
+            className="flex-1 flex items-center justify-center py-2 text-sm text-dark-text-secondary hover:text-dark-text-primary transition-colors"
           >
             <span className="mr-2">Details</span>
             <svg
@@ -125,7 +125,7 @@ const VideoCard = ({ video, isExpanded, onToggle, onDelete }) => {
           {/* Delete Button */}
           <button
             onClick={handleDelete}
-            className="flex items-center justify-center py-2 px-4 text-sm text-red-600 hover:text-red-800 hover:bg-red-50 rounded transition-colors"
+            className="flex items-center justify-center py-2 px-4 text-sm text-red-400 hover:text-red-300 hover:bg-red-900/20 rounded transition-colors"
             title="Delete video"
           >
             <svg
@@ -147,17 +147,17 @@ const VideoCard = ({ video, isExpanded, onToggle, onDelete }) => {
 
         {/* Collapsible Feedback Section */}
         {isDetailsExpanded && (
-          <div className="grid md:grid-cols-2 gap-6 mt-4 pt-4 border-t border-gray-200">
+          <div className="grid md:grid-cols-2 gap-6 mt-4 pt-4 border-t border-dark-border">
             {/* Positive Points */}
             <div>
-              <h3 className="font-semibold text-green-700 mb-3 flex items-center">
-                <span className="text-green-500 mr-2">✓</span>
+              <h3 className="font-semibold text-accent-green mb-3 flex items-center">
+                <span className="text-accent-green mr-2">✓</span>
                 Strengths
               </h3>
               <ul className="space-y-2">
                 {metrics.positives.map((positive, index) => (
-                  <li key={index} className="text-sm text-gray-700 flex items-start">
-                    <span className="text-green-400 mr-2 mt-0.5">•</span>
+                  <li key={index} className="text-sm text-dark-text-secondary flex items-start">
+                    <span className="text-accent-green mr-2 mt-0.5">•</span>
                     {positive}
                   </li>
                 ))}
@@ -166,14 +166,14 @@ const VideoCard = ({ video, isExpanded, onToggle, onDelete }) => {
 
             {/* Areas for Improvement */}
             <div>
-              <h3 className="font-semibold text-orange-700 mb-3 flex items-center">
-                <span className="text-orange-500 mr-2">⚡</span>
+              <h3 className="font-semibold text-accent-orange mb-3 flex items-center">
+                <span className="text-accent-orange mr-2">⚡</span>
                 Areas to Improve
               </h3>
               <ul className="space-y-2">
                 {metrics.improvements.map((improvement, index) => (
-                  <li key={index} className="text-sm text-gray-700 flex items-start">
-                    <span className="text-orange-400 mr-2 mt-0.5">•</span>
+                  <li key={index} className="text-sm text-dark-text-secondary flex items-start">
+                    <span className="text-accent-orange mr-2 mt-0.5">•</span>
                     {improvement}
                   </li>
                 ))}

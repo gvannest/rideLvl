@@ -33,13 +33,13 @@ const Library = ({ videos, onDeleteVideo }) => {
     return (
       <div className="max-w-4xl mx-auto mt-16 text-center">
         <div className="text-6xl mb-4">🎿</div>
-        <h2 className="text-2xl font-semibold text-night-blue mb-2">
+        <h2 className="text-2xl font-semibold text-dark-text-primary mb-2">
           No videos yet
         </h2>
-        <p className="text-night-blue mb-8">
+        <p className="text-dark-text-secondary mb-8">
           Upload your first skiing video to start analyzing your technique
         </p>
-        <div className="text-sm text-gray-500">
+        <div className="text-sm text-dark-text-muted">
           Your uploaded videos will appear here with AI-powered pose analysis
         </div>
       </div>
@@ -50,10 +50,10 @@ const Library = ({ videos, onDeleteVideo }) => {
     <>
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-night-blue mb-2">
+          <h1 className="text-3xl font-bold text-dark-text-primary mb-2">
             Video Library
           </h1>
-          <p className="text-night-blue">
+          <p className="text-dark-text-secondary">
             {completedVideos.length} video{completedVideos.length !== 1 ? 's' : ''} with pose analysis
           </p>
         </div>

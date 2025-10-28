@@ -51,7 +51,7 @@ const MobileNav = ({ activeTab, onTabChange }) => {
   ];
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg z-50">
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-dark-card border-t border-dark-border shadow-lg z-50">
       <div className="flex justify-around items-center h-16">
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -65,7 +65,7 @@ const MobileNav = ({ activeTab, onTabChange }) => {
                 "flex flex-col items-center justify-center flex-1 h-full transition-colors",
                 isActive
                   ? "text-bright-orange"
-                  : "text-night-blue"
+                  : "text-dark-text-secondary"
               )}
             >
               <Icon className="mb-1" />

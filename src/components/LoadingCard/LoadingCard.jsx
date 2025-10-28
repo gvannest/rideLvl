@@ -28,27 +28,27 @@ const LoadingCard = ({ videoName, startTime }) => {
   }, [startTime]);
 
   return (
-    <div className="bg-white rounded-lg shadow-md overflow-hidden">
+    <div className="bg-dark-card rounded-lg shadow-md overflow-hidden border border-dark-border">
       <div className="p-8">
         <div className="text-center mb-6">
           <div className="text-6xl mb-4 animate-bounce">🎿</div>
-          <h3 className="text-xl font-semibold text-gray-900 mb-2">
+          <h3 className="text-xl font-semibold text-dark-text-primary mb-2">
             Processing: {videoName}
           </h3>
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-dark-text-secondary">
             Analyzing your skiing technique with AI
           </p>
         </div>
 
         {/* Progress bar */}
         <div className="mb-6">
-          <div className="bg-gray-200 rounded-full h-2 overflow-hidden">
+          <div className="bg-dark-border rounded-full h-2 overflow-hidden">
             <div
-              className="bg-gradient-to-r from-bright-blue to-bright-orange h-full transition-all duration-300 ease-out"
+              className="bg-gradient-to-r from-accent-blue to-bright-orange h-full transition-all duration-300 ease-out"
               style={{ width: `${progress}%` }}
             />
           </div>
-          <p className="text-center text-sm text-gray-500 mt-2">
+          <p className="text-center text-sm text-dark-text-muted mt-2">
             {Math.round(progress)}% complete
           </p>
         </div>
@@ -69,10 +69,10 @@ const LoadingCard = ({ videoName, startTime }) => {
                 <div
                   className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm transition-all duration-300 ${
                     isCompleted
-                      ? 'bg-punchy-green text-white'
+                      ? 'bg-accent-green text-white'
                       : isActive
-                      ? 'bg-bright-blue text-white animate-pulse'
-                      : 'bg-gray-200 text-gray-400'
+                      ? 'bg-accent-blue text-white animate-pulse'
+                      : 'bg-dark-border text-dark-text-muted'
                   }`}
                 >
                   {isCompleted ? '✓' : step.icon}
@@ -80,10 +80,10 @@ const LoadingCard = ({ videoName, startTime }) => {
                 <span
                   className={`text-sm transition-all duration-300 ${
                     isActive
-                      ? 'text-gray-900 font-semibold'
+                      ? 'text-dark-text-primary font-semibold'
                       : isCompleted
-                      ? 'text-gray-700'
-                      : 'text-gray-400'
+                      ? 'text-dark-text-secondary'
+                      : 'text-dark-text-muted'
                   }`}
                 >
                   {step.label}
@@ -98,7 +98,7 @@ const LoadingCard = ({ videoName, startTime }) => {
           })}
         </div>
 
-        <div className="mt-8 text-center text-xs text-gray-500">
+        <div className="mt-8 text-center text-xs text-dark-text-muted">
           <p>This may take a few moments for accurate analysis</p>
         </div>
       </div>

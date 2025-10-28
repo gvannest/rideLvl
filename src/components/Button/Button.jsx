@@ -11,8 +11,8 @@ const Button = ({
 }) => {
   const variants = {
     default: "bg-bright-orange text-white hover:bg-[#FF6A00]",
-    outline: "border-2 border-bright-blue bg-white text-bright-blue hover:bg-sky-blue",
-    ghost: "hover:bg-sky-blue text-night-blue",
+    outline: "border-2 border-dark-border bg-transparent text-dark-text-primary hover:bg-dark-card",
+    ghost: "hover:bg-dark-card text-dark-text-primary",
   };
 
   const sizes = {
@@ -24,7 +24,7 @@ const Button = ({
   return (
     <button
       className={cn(
-        "inline-flex items-center justify-center rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-bright-blue focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none",
+        "inline-flex items-center justify-center rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-accent-blue focus:ring-offset-2 focus:ring-offset-dark-bg disabled:opacity-50 disabled:pointer-events-none",
         variants[variant],
         sizes[size],
         className
