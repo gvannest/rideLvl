@@ -18,13 +18,12 @@ const Library = ({ videos, onDeleteVideo }) => {
   const [expandedVideoId, setExpandedVideoId] = useState(null);
 
   // Expand the first video when the list changes (new video added or videos loaded)
+  // Always expand the most recently uploaded video (first in the sorted list)
   useEffect(() => {
     if (completedVideos.length > 0) {
       const firstVideoId = completedVideos[0].id;
-      // Only auto-expand if nothing is expanded, or if the first video changed
-      if (!expandedVideoId || !completedVideos.find(v => v.id === expandedVideoId)) {
-        setExpandedVideoId(firstVideoId);
-      }
+      // Always expand the most recent video (newly uploaded one will be first)
+      setExpandedVideoId(firstVideoId);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [completedVideos.map(v => v.id).join(',')]);
@@ -72,7 +71,7 @@ const Library = ({ videos, onDeleteVideo }) => {
 
       {/* Processing Modal */}
       {processingVideo && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-dark-bg flex items-center justify-center z-50 p-4">
           <div className="max-w-lg w-full">
             <LoadingCard
               videoName={processingVideo.name}

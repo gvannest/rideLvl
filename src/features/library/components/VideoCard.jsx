@@ -88,7 +88,7 @@ const VideoCard = ({ video, isExpanded, onToggle }) => {
       {/* Metrics Section */}
       <div className="p-6">
         {/* Performance Metrics */}
-        <div className="flex justify-around py-4 border-b border-white/5">
+        <div className="grid grid-cols-3 gap-4 py-4 border-b border-white/5">
           <div className="text-center">
             <div className="text-2xl font-bold text-accent-blue">{metrics.speedKmh}</div>
             <div className="text-xs text-dark-text-muted">km/h</div>
