@@ -189,8 +189,16 @@ export function usePoseDetection() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         const connections = getPoseConnections();
 
+        // Calculate responsive sizes based on display width
+        // Mobile (< 640px): smaller sizes
+        // Tablet (640-1024px): medium sizes
+        // Desktop (> 1024px): larger sizes
+        const lineWidth = displayWidth < 640 ? 1.5 : displayWidth < 1024 ? 2 : 3;
+        const dotRadius = displayWidth < 640 ? 1.5 : displayWidth < 1024 ? 2.5 : 4;
+        const dotOutlineWidth = displayWidth < 640 ? 0.5 : displayWidth < 1024 ? 1 : 1.5;
+
         // Draw connections (skeleton lines)
-        ctx.lineWidth = 2;
+        ctx.lineWidth = lineWidth;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
 
@@ -243,13 +251,13 @@ export function usePoseDetection() {
           }
 
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
-          ctx.lineWidth = 1;
+          ctx.lineWidth = dotOutlineWidth;
 
           // Map normalized landmarks to video content area (accounting for letterboxing)
           const x = point.x * videoContentWidth + offsetX;
           const y = point.y * videoContentHeight + offsetY;
 
-          ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+          ctx.arc(x, y, dotRadius, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
         }
