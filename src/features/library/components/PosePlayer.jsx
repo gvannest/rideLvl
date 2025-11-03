@@ -1,7 +1,6 @@
 import { useRef, useEffect, useState, useCallback } from 'react';
 import { usePoseDetection } from '../hooks/usePoseDetection';
 import { ResponsiveVideoContainer } from '../../../components/VideoPlayer';
-import VideoControls from '../../../components/VideoPlayer/VideoControls';
 import { toggleFullscreen } from '../../../shared/utils/videoUtils';
 
 const PosePlayer = ({ url, name }) => {
@@ -229,43 +228,38 @@ const PosePlayer = ({ url, name }) => {
           style={{ zIndex: 10 }}
         />
 
-        {/* Loading Indicator - Center overlay */}
+        {/* Loading Indicator - Center overlay (Figma style) */}
         {isInitializing && (
           <div
-            className="absolute inset-0 flex items-center justify-center bg-black/70 backdrop-blur-sm"
+            className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 backdrop-blur-md"
             style={{ zIndex: 30 }}
           >
-            <div className="flex flex-col items-center gap-3">
-              <div className="w-12 h-12 border-4 border-green-500/30 border-t-green-500 rounded-full animate-spin" />
-              <div className="text-white/90 text-sm font-medium">Loading pose detection...</div>
+            <div className="animate-pulse text-accent-blue text-lg font-medium flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-6 h-6">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
+              </svg>
+              Analyzing your run...
             </div>
           </div>
         )}
 
-        {/* Real-time Analysis - Top-left corner */}
+        {/* Real-time Analysis - Top-left corner (Figma style) */}
         <div
-          className="absolute top-2 left-2 bg-black/60 px-3 py-2 text-xs rounded-lg backdrop-blur-sm"
+          className="absolute top-2 left-2 bg-black/50 text-gray-200 text-xs px-2 py-1 rounded-md"
           style={{
             zIndex: 20
           }}
         >
-          <div className="flex flex-col gap-1.5 text-white/90">
-            {/* Title only visible on desktop (hidden on mobile) */}
-            <div className="font-semibold text-white/95 mb-0.5 hidden md:block">
-              {isInitializing ? 'Initializing...' : 'Real time angles'}
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-white/70">Lean:</span>
-              <span className="font-mono font-semibold text-green-400">
-                {leanAngle !== null ? `${leanAngle}°` : '—'}
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-white/70">Slope:</span>
-              <span className="font-mono font-semibold text-orange-400">
-                {slopeAngle !== null ? `${slopeAngle}°` : '—'}
-              </span>
-            </div>
+          <div className="flex items-center gap-2">
+            <span>Lean:</span>
+            <span className="text-green-400 font-mono">
+              {leanAngle !== null ? `${leanAngle}°` : '—'}
+            </span>
+            <span className="mx-1">|</span>
+            <span>Slope:</span>
+            <span className="text-orange-400 font-mono">
+              {slopeAngle !== null ? `${slopeAngle}°` : '—'}
+            </span>
           </div>
         </div>
 
@@ -279,26 +273,14 @@ const PosePlayer = ({ url, name }) => {
           }}
         >
           {/* Dark gradient background overlay */}
-          <div className="relative bg-gradient-to-t from-black/90 via-black/70 to-transparent pt-1 md:pt-3 pb-1 md:pb-2 px-4 rounded-t-xl">
-            {/* Video filename at the top of control pane */}
-
-            <VideoControls
-              videoRef={videoRef}
-              isPlaying={isPlaying}
-              onPlayPause={handlePlayPause}
-              onSeek={handleSeek}
-              onFullscreen={handleFullscreen}
-              onScrubbingStart={handleScrubbingStart}
-              onScrubbingEnd={handleScrubbingEnd}
-              showProgressBar={false}
-              disabled={!isReady}
-            />
-
-            <div className="text-white/80 text-xs mb-0.5 md:mb-2 truncate">
+          <div className="relative bg-gradient-to-t from-black/90 via-black/70 to-transparent pt-8 pb-3 px-4">
+            {/* Video filename at the top */}
+            <div className="text-white/80 text-xs mb-3 truncate">
               {name}
             </div>
-            {/* Progress Bar - At the very bottom of the dark overlay */}
-            <div className="mt-0 md:mt-1">
+
+            {/* Progress Bar */}
+            <div className="mb-3">
               <div
                 ref={progressBarRef}
                 className="relative w-full h-8 flex items-center cursor-pointer"
@@ -319,6 +301,70 @@ const PosePlayer = ({ url, name }) => {
                   />
                 </div>
               </div>
+            </div>
+
+            {/* Control buttons and time display */}
+            <div className="flex items-center justify-between gap-2">
+              {/* Left side - Playback controls */}
+              <div className="flex items-center gap-1">
+                {/* Play/Pause Button */}
+                <button
+                  onClick={handlePlayPause}
+                  disabled={!isReady}
+                  className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  aria-label={isPlaying ? 'Pause' : 'Play'}
+                >
+                  {isPlaying ? (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                      <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+                    </svg>
+                  ) : (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  )}
+                </button>
+
+                {/* Rewind 10s */}
+                <button
+                  onClick={() => handleSeek(-10)}
+                  className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
+                  aria-label="Rewind 10 seconds"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                    <path d="M11.99 5V1l-5 5 5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6h-2c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
+                    <text x="8" y="15" fontSize="8" fill="white">10</text>
+                  </svg>
+                </button>
+
+                {/* Forward 10s */}
+                <button
+                  onClick={() => handleSeek(10)}
+                  className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
+                  aria-label="Forward 10 seconds"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                    <path d="M12 5V1l5 5-5 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6h2c0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8z"/>
+                    <text x="10" y="15" fontSize="8" fill="white">10</text>
+                  </svg>
+                </button>
+              </div>
+
+              {/* Center - Time display */}
+              <div className="text-white text-sm font-mono">
+                {Math.floor(currentTime / 60)}:{Math.floor(currentTime % 60).toString().padStart(2, '0')} / {Math.floor(duration / 60)}:{Math.floor(duration % 60).toString().padStart(2, '0')}
+              </div>
+
+              {/* Right side - Fullscreen */}
+              <button
+                onClick={handleFullscreen}
+                className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
+                aria-label="Toggle fullscreen"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                  <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+                </svg>
+              </button>
             </div>
           </div>
         </div>

@@ -64,8 +64,7 @@ const Library = ({ videos, onDeleteVideo }) => {
               key={video.id}
               video={video}
               isExpanded={expandedVideoId === video.id}
-              onToggle={() => setExpandedVideoId(video.id)}
-              onDelete={onDeleteVideo}
+              onToggle={() => setExpandedVideoId(expandedVideoId === video.id ? null : video.id)}
             />
           ))}
         </div>
