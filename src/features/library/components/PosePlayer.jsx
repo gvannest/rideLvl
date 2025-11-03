@@ -16,7 +16,6 @@ const PosePlayer = ({ url, name }) => {
     isReady,
     isInitializing
   } = usePoseDetection();
-  const containerDimensionsRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [showControls, setShowControls] = useState(true);
   const [isScrubbing, setIsScrubbing] = useState(false);
@@ -24,19 +23,6 @@ const PosePlayer = ({ url, name }) => {
   const [duration, setDuration] = useState(0);
   const hideControlsTimeoutRef = useRef(null);
   const progressBarRef = useRef(null);
-
-  const handleContainerResize = useCallback((dimensions) => {
-    const canvas = canvasRef.current;
-    if (canvas && dimensions) {
-      // Only update if dimensions actually changed
-      const prev = containerDimensionsRef.current;
-      if (!prev || prev.width !== dimensions.width || prev.height !== dimensions.height) {
-        canvas.width = dimensions.width;
-        canvas.height = dimensions.height;
-        containerDimensionsRef.current = dimensions;
-      }
-    }
-  }, []);
 
   // Initialize MediaPipe when component mounts
   useEffect(() => {
@@ -209,7 +195,6 @@ const PosePlayer = ({ url, name }) => {
     >
       <ResponsiveVideoContainer
         className="bg-black"
-        onResize={handleContainerResize}
       >
         {/* Video Element - removed native controls */}
         <video
@@ -224,7 +209,7 @@ const PosePlayer = ({ url, name }) => {
         {/* Pose Overlay Canvas - positioned absolutely over the video */}
         <canvas
           ref={canvasRef}
-          className="absolute top-0 left-0 w-full h-full pointer-events-none"
+          className="absolute top-0 left-0 pointer-events-none"
           style={{ zIndex: 10 }}
         />
 
